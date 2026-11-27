@@ -1,102 +1,65 @@
-# Публикация ЛР № 3 на GitHub (Windows)
+# Обновление ЛР № 3 на GitHub (Windows)
 
-Рекомендуемое имя репозитория: `lab3-guess-number`.
+Публичный репозиторий: https://github.com/palesiemens/lab3-guess-number
 
-## 1. Подготовка
+## 1. Проверьте локальный проект
 
-1. Установите Python 3.10 или новее с https://www.python.org/downloads/windows/.
-2. При установке Python отметьте `Add Python to PATH`.
-3. Установите Git с https://git-scm.com/install/windows/.
-4. Закройте и заново откройте PowerShell.
-5. Проверьте:
+Нужен Python 3.10 или новее с Tkinter и Git. Внешние пакеты не требуются. Откройте PowerShell в папке проекта и запустите:
 
 ```powershell
 py --version
 git --version
-```
-
-Tkinter входит в стандартную библиотеку Python для обычной Windows-установки. Внешние пакеты устанавливать не нужно.
-
-## 2. Проверьте запуск
-
-Распакуйте архив и откройте PowerShell в папке `LR3_Guess_Number`, где лежит `main.py`.
-
-```powershell
 py main.py
 ```
 
-Проверьте новую игру, подсказки «больше» и «меньше», сообщение о победе, меню и настройку размеров окна.
+## 2. Обновление уже существующего репозитория
 
-## 3. Создайте репозиторий на GitHub
-
-1. Откройте https://github.com/ и войдите в аккаунт `palesiemens`.
-2. Нажмите `+` → `New repository`.
-3. Укажите имя `lab3-guess-number`.
-4. Выберите `Public`.
-5. Не добавляйте README и `.gitignore` на сайте: они есть в архиве.
-6. Нажмите `Create repository` и скопируйте HTTPS URL.
-
-## 4. Загрузите проект
-
-Откройте PowerShell в распакованной папке, например:
+Если у вас уже есть локальная копия репозитория, откройте PowerShell в ней и выполните:
 
 ```powershell
-cd C:\Study\LR3_Guess_Number
+git pull
 ```
 
-Выполните:
+Скопируйте в эту папку обновлённое содержимое проекта из архива, заменяя старые файлы. Не удаляйте папку `prototypes`: она нужна для демонстрации прототипов интерфейса. В папке `docs` должны остаться только DOCX и PDF отчёта.
+
+Проверьте, что файла `docs/defense_questions.md` больше нет. Затем выполните:
 
 ```powershell
-git init -b main
-git config user.name "Богданов Даниил Алексеевич"
-git config user.email "АДРЕС_ПОЧТЫ_ИЗ_GITHUB"
-git add .
+git add -A
 git status
-git commit -m "Лабораторная работа № 3: игра Угадай число"
-```
-
-Подключите репозиторий и отправьте файлы:
-
-```powershell
-git remote add origin https://github.com/palesiemens/lab3-guess-number.git
-git remote -v
-git push -u origin main
-```
-
-Если имя репозитория отличается, используйте URL, который показывает GitHub.
-
-## 5. Как должен выглядеть репозиторий
-
-```text
-lab3-guess-number/
-├── docs/
-│   ├── ЛР3_Отчет_Вариант_4.docx
-│   ├── ЛР3_Отчет_Вариант_4.pdf
-│   └── defense_questions.md
-├── prototypes/
-│   ├── main_window_prototype.png
-│   └── window_settings_prototype.png
-├── .gitignore
-├── GITHUB_GUIDE_RU.md
-├── README.md
-├── game.py
-└── main.py
-```
-
-## 6. Проверка
-
-Откройте репозиторий на GitHub и убедитесь, что он Public, README отображается, а все папки и файлы открываются без авторизации. После `git push` команда `git status` должна показывать чистое рабочее дерево.
-
-## 7. Ссылка в отчёте
-
-После создания репозитория откройте DOCX и в подразделе 3.8 замените текст-заполнитель на фактический URL:
-
-`https://github.com/palesiemens/lab3-guess-number`
-
-Сохраните DOCX, экспортируйте PDF и замените оба файла в `docs`. Затем отправьте изменения:
-
-```powershell
-git add docs
-git commit -m "Добавлена ссылка на GitHub в отчет"
+git commit -m "Обновлен отчет и удалены лишние материалы"
 git push
 ```
+
+Команда `git add -A` добавляет новые и изменённые файлы, а также фиксирует удаление `docs/defense_questions.md`.
+
+## 3. Если локальной копии ещё нет
+
+```powershell
+cd C:\Study
+git clone https://github.com/palesiemens/lab3-guess-number.git
+cd .\lab3-guess-number
+```
+
+Скопируйте обновлённые файлы из архива в эту папку, подтвердите замену и выполните команды `git add -A`, `git commit` и `git push`. Не копируйте поверх папку `.git`.
+
+## 4. Удаление файла через сайт GitHub
+
+1. Откройте https://github.com/palesiemens/lab3-guess-number.
+2. Перейдите в `docs`.
+3. Откройте `defense_questions.md`.
+4. Нажмите меню с тремя точками или значок корзины и выберите `Delete file`.
+5. Введите сообщение коммита `Удален файл с вопросами к защите`.
+6. Нажмите `Commit changes`.
+
+Если файл удалён в браузере, обновите локальную копию командой `git pull`.
+
+## 5. Проверьте результат
+
+- в `docs/` находятся только DOCX и PDF отчёта;
+- папка `prototypes/` сохранена;
+- README содержит правильную ссылку на репозиторий;
+- в подразделе 3.8 обоих форматов отчёта указана ссылка https://github.com/palesiemens/lab3-guess-number;
+- репозиторий имеет статус Public.
+
+После публикации `git status` должен показывать чистое рабочее дерево.

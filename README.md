@@ -26,5 +26,7 @@ py main.py
 - `main.py` — окно, меню, виджеты и обработчики событий;
 - `game.py` — логика угадывания числа;
 - `prototypes/` — эскизы интерфейса;
-- `docs/` — отчёт и вопросы к защите;
-- `GITHUB_GUIDE_RU.md` — инструкция по публикации проекта.
+- `docs/` — отчёт DOCX и PDF;
+- `GITHUB_GUIDE_RU.md` — инструкция по обновлению репозитория.
+
+Публичный репозиторий: https://github.com/palesiemens/lab3-guess-number
